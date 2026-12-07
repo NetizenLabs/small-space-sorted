@@ -28,7 +28,7 @@ const guideGroups = HUBS.map((hub) => ({
     <div class="grid">
       {HUBS.map((h) => (
         <a class="card" href={`/${h.slug}/`}>
-          {h.image && <img src={h.image} alt={h.imageAlt ?? ""} loading="lazy" />}
+          {h.image && <img src={h.image} alt={h.imageAlt ?? ""} width={h.imageWidth} height={h.imageHeight} loading="lazy" decoding="async" />}
           <h3>{h.name}</h3>
           <p>{h.tagline}</p>
           <span class="cta">Browse {h.name} →</span>

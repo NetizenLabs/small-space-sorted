@@ -29,6 +29,12 @@ export const HUBS: {
   intro: string;
   image?: string;
   imageAlt?: string;
+  // Real pixel dimensions of image (from the file itself). Rendered as
+  // width/height attributes so the browser reserves the image's space
+  // before it loads — without them the card grows when the image arrives
+  // and everything below it shifts (CLS 0.126 on the homepage, Dec 2026).
+  imageWidth?: number;
+  imageHeight?: number;
 }[] = [
   {
     slug: "laundry",
@@ -47,6 +53,8 @@ export const HUBS: {
       "Most small kitchens have no pantry at all — just a cabinet, a shelf, and a counter that does everything. These guides build a pantry out of what you have: jars that fit your shelves, bins you can pull out with one hand, and a system you can keep up in five minutes a week.",
     image: "/images/kitchen-real.jpg",
     imageAlt: "A real walk-in pantry with uniform clear jars and labelled bins on wooden shelves",
+    imageWidth: 1200,
+    imageHeight: 1607,
   },
   {
     slug: "closet",
@@ -65,6 +73,8 @@ export const HUBS: {
       "Small bathrooms have three usable places: over the toilet, under the sink, and the back of the door. These guides use all three, with no-drill mounting, stackable bins, and baskets that survive steam — and nothing screwed into tile you don't own.",
     image: "/images/bathroom-real.jpg",
     imageAlt: "A small bathroom with wicker baskets on shelves above the toilet",
+    imageWidth: 1024,
+    imageHeight: 1536,
   },
   {
     slug: "entryway",
