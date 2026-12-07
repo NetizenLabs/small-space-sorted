@@ -134,6 +134,24 @@ table.compare caption { text-align: left; font-weight: 700; padding-bottom: 0.5r
 .diagram { display: flex; flex-wrap: wrap; gap: 4px; margin: 0.75rem 0; padding: 0.75rem; background: var(--sage-tint); border: 1px dashed var(--sage); border-radius: 8px; }
 .diagram .bin { background: var(--sage); color: #fff; border-radius: 4px; min-width: 44px; min-height: 44px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; font-weight: 700; }
 
+/* Cookie notice — fixed bottom bar, so it never shifts page layout */
+.cookie-notice {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+  background: var(--surface); border-top: 2px solid var(--sage);
+  padding: 0.85rem 1.25rem;
+  display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap;
+  font-size: 0.92rem; box-shadow: 0 -4px 16px rgba(35, 35, 35, 0.12);
+}
+.cookie-notice[hidden] { display: none; }
+.cookie-notice p { margin: 0; max-width: 640px; }
+.cookie-notice button {
+  min-height: 44px; padding: 0.55rem 1.25rem; font-size: 0.95rem; font-weight: 800;
+  font-family: "Archivo", sans-serif; background: var(--sage); color: #fff;
+  border: 0; border-radius: 10px; cursor: pointer; flex: 0 0 auto;
+}
+.cookie-notice button:hover { background: var(--sage-dark); }
+.cookie-notice button:focus-visible { outline: 3px solid var(--sage-dark); outline-offset: 2px; }
+
 /* Footer */
 .site-footer { border-top: 1px solid var(--border); }
 .site-footer-inner { max-width: var(--max-wide); margin: 0 auto; padding: 2rem 1.25rem; display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; }

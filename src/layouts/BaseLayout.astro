@@ -27,6 +27,12 @@ const current = Astro.url.pathname;
     {SITE.bingVerification && (
       <meta name="msvalidate.01" content={SITE.bingVerification} />
     )}
+    {SITE.clarityProjectId && (
+      <script
+        type="text/javascript"
+        set:html={`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "${SITE.clarityProjectId}");`}
+      />
+    )}
     <link rel="canonical" href={url} />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={SITE.name} />
@@ -96,5 +102,24 @@ const current = Astro.url.pathname;
         <p class="muted"><small>© 2026 Small Space Sorted. As an Amazon Associate, we earn from qualifying purchases; see our disclosure.</small></p>
       </div>
     </footer>
+    <div class="cookie-notice" id="cookie-notice" role="region" aria-label="Cookie notice" hidden>
+      <p>We use cookies to see how this site is used (Microsoft Clarity) and to remember that you dismissed this notice. Read our <a href="/privacy/">Privacy Policy</a>.</p>
+      <button type="button" id="cookie-notice-dismiss">Got it</button>
+    </div>
+    <script>
+      (function () {
+        var notice = document.getElementById("cookie-notice");
+        var dismiss = document.getElementById("cookie-notice-dismiss");
+        if (!notice || !dismiss) return;
+        try {
+          if (localStorage.getItem("sss-cookie-notice") === "dismissed") return;
+        } catch (e) { /* storage unavailable: show the notice */ }
+        notice.hidden = false;
+        dismiss.addEventListener("click", function () {
+          try { localStorage.setItem("sss-cookie-notice", "dismissed"); } catch (e) { /* ignore */ }
+          notice.hidden = true;
+        });
+      })();
+    </script>
   </body>
 </html>

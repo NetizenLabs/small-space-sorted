@@ -14,6 +14,11 @@ export const SITE = {
   // status "Not verified"). BaseLayout renders it only when non-empty.
   // Do NOT invent a token.
   bingVerification: "E1A6CEC20266C72B5ECEFD9A31FD8C7B",
+  // Microsoft Clarity project ID (verified against Clarity desktop
+  // Settings > Setup > "Get tracking code" and the snippet the user sent,
+  // 7 Dec 2026). BaseLayout renders the Clarity tracking script only
+  // when this is non-empty. Do NOT invent an ID.
+  clarityProjectId: "zpc132ssob",
   description:
     "Home organization for small spaces: laundry closets, tiny pantries, small closets, bathrooms, entryways and bedrooms — systems and storage picks for US renters, no drilling, no renovation.",
 };
