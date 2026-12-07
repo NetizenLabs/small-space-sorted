@@ -1,14 +1,15 @@
 ---
 /* Affiliate disclosure box — shown at the top of every article.
-   We are NOT in Amazon Associates yet (Dec 2026). When we join, this
-   component is the one place to update the wording site-wide. */
+   Small Space Sorted IS a participant in the Amazon Services LLC
+   Associates Program (Dec 2026, Store/Tracking ID plansitstudio-20).
+   Update the wording here and it updates site-wide. */
 interface Props { compact?: boolean }
 const { compact = false } = Astro.props;
 ---
 <aside class="disclosure" aria-label="Affiliate disclosure">
   {compact ? (
-    <p><strong>Disclosure:</strong> Small Space Sorted is not currently in any affiliate program. This page names products so you can find them, but it contains no affiliate links and we earn nothing if you buy them. When that changes, this notice will say so. <a href="/disclosure/">Read our full disclosure</a>.</p>
+    <p><strong>Disclosure:</strong> As an Amazon Associate, Small Space Sorted earns from qualifying purchases. This page contains affiliate links — if you buy through them, we may earn a commission at no extra cost to you. <a href="/disclosure/">Read our full disclosure</a>.</p>
   ) : (
-    <p><strong>Our promise:</strong> We have not tested every product named here, and we say so where that is the case. We are not currently in the Amazon Associates program or any other affiliate program, so this page contains no affiliate links and we earn nothing from your purchases. Product names are given so you can search for them yourself. Prices are not printed because they change — check the retailer for the current price. <a href="/disclosure/">Read our full disclosure</a>.</p>
+    <p><strong>Our promise:</strong> As an Amazon Associate, Small Space Sorted earns from qualifying purchases. This page contains affiliate links, and we may earn a commission if you buy through them, at no extra cost to you. We have not tested every product named here, and we say so where that is the case. Prices are not printed because they change — check the retailer for the current price. <a href="/disclosure/">Read our full disclosure</a>.</p>
   )}
 </aside>

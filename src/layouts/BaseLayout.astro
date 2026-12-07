@@ -21,6 +21,9 @@ const current = Astro.url.pathname;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    {SITE.pinterestVerification && (
+      <meta name="p:domain_verify" content={SITE.pinterestVerification} />
+    )}
     <link rel="canonical" href={url} />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={SITE.name} />
@@ -83,7 +86,7 @@ const current = Astro.url.pathname;
           <a href="/disclosure/">Affiliate Disclosure</a>
           <a href="/laundry/small-laundry-room-organization/">Laundry System</a>
         </nav>
-        <p class="muted"><small>© 2026 Small Space Sorted. No affiliate links yet; see our disclosure.</small></p>
+        <p class="muted"><small>© 2026 Small Space Sorted. As an Amazon Associate, we earn from qualifying purchases; see our disclosure.</small></p>
       </div>
     </footer>
   </body>
