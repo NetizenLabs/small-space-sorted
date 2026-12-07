@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Disclosure from "../../components/Disclosure.astro";
+import { getCollection, render } from "astro:content";
+
+export async function getStaticPaths() {
+  const articles = await getCollection("articles", ({ data }) => !data.draft);
+  return articles.map((entry) => {
+    const slug = entry.id.split("/").pop()?.replace(/\.(md|mdx)$/, "") ?? entry.id;
+    return { params: { hub: entry.data.hub, slug }, props: { entry, slug } };
+  });
+}
+
+const { entry, slug } = Astro.props;
+const { Content } = await render(entry);
+const updated = entry.data.updatedDate ?? entry.data.pubDate;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: entry.data.title,
+  description: entry.data.description,
+  datePublished: entry.data.pubDate.toISOString().slice(0, 10),
+  dateModified: updated.toISOString().slice(0, 10),
+  author: { "@type": "Organization", name: "Small Space Sorted", url: "https://smallspacesorted.site" },
+  publisher: { "@type": "Organization", name: "Small Space Sorted", url: "https://smallspacesorted.site" },
+  mainEntityOfPage: `https://smallspacesorted.site/${entry.data.hub}/${slug}/`,
+};
+---
+<BaseLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  type="article"
+  jsonLd={jsonLd}
+>
+  <div class="wrap">
+    <p class="kicker"><a href={`/${entry.data.hub}/`}>{entry.data.hub.replace("-", " & ")}</a> · {entry.data.type}</p>
+    <h1>{entry.data.title}</h1>
+    <p class="meta">
+      Published {entry.data.pubDate.toISOString().slice(0, 10)}
+      {entry.data.updatedDate ? ` · Updated ${entry.data.updatedDate.toISOString().slice(0, 10)}` : ""}
+    </p>
+    <Disclosure />
+    <Content />
+    <hr />
+    <p><a href={`/${entry.data.hub}/`}>← More {entry.data.hub.replace("-", " & ")} guides</a></p>
+    <p><a href="/tools/bin-fit-calculator/">Measure your shelf with the Bin-Fit Calculator →</a></p>
+  </div>
+</BaseLayout>

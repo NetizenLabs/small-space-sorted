@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import BinFitCalculator from "../../components/BinFitCalculator.astro";
+import Disclosure from "../../components/Disclosure.astro";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name: "Bin-Fit Calculator — Small Space Sorted",
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: "Any",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+};
+---
+<BaseLayout
+  title="Bin-Fit Calculator"
+  description="Enter your shelf and bin sizes in inches and see how many bins fit, how they should be laid out, and how much shelf space is wasted — before you buy."
+  jsonLd={jsonLd}
+>
+  <div class="wrap">
+    <p class="kicker"><a href="/tools/">Tools</a></p>
+    <h1>Bin-Fit Calculator</h1>
+    <p class="lede">Which bins fit your shelf — and how many? Measure the shelf, measure the bin, and find out before you buy.</p>
+    <Disclosure compact />
+    <BinFitCalculator />
+
+    <h2>How to measure (2 minutes)</h2>
+    <ol>
+      <li><strong>Width:</strong> inside edge to inside edge of the shelf, at the front. If the shelf is in a closet with side walls, measure between the walls.</li>
+      <li><strong>Depth:</strong> front edge to back wall. A bin deeper than the shelf will stick out and get knocked — don't buy it.</li>
+      <li><strong>Height:</strong> from the shelf surface to the underside of the shelf above it. This is the clear space, not the shelf thickness.</li>
+      <li><strong>The bin:</strong> measure the outside, including handles and lids. Listed sizes are often the inside, or rounded down.</li>
+    </ol>
+
+    <h2>How to read the result</h2>
+    <ul>
+      <li><strong>Under 15% wasted space</strong> is a good fit — the bin was made for a shelf like yours.</li>
+      <li><strong>15–30% waste</strong> is workable, but check whether a bin 1–2 inches narrower would fit one more across.</li>
+      <li><strong>Over 30% waste</strong> usually means the wrong bin: too wide, too deep, or too tall to stack.</li>
+      <li><strong>Two rows deep</strong> hides the back row. Fine for out-of-season storage, bad for things you grab weekly.</li>
+    </ul>
+
+    <h2>What this calculator does not do</h2>
+    <p>It checks fit, not weight, not material, and not whether a bin will survive a damp laundry room. A bin that fits perfectly can still be the wrong bin if it's open-top and you need a lid, or cardboard in a room with steam. Use the fit result, then check the material against the room — see <a href="/laundry/small-laundry-room-organization/">the laundry system guide</a> for what survives where.</p>
+
+    <p><a href="/tools/">← All tools</a></p>
+  </div>
+</BaseLayout>

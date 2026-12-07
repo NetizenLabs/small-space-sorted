@@ -1,0 +1,76 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE, HUBS, TOOLS } from "../data/site";
+import { getCollection } from "astro:content";
+
+const articles = await getCollection("articles", ({ data }) => !data.draft);
+const featured = articles.find((a) => a.id.startsWith("laundry/"));
+---
+<BaseLayout title={SITE.name} description={SITE.description}>
+  <div class="wrap-wide">
+    <section class="hero">
+      <p class="kicker">Home organization for small spaces</p>
+      <h1>Small spaces, sorted.</h1>
+      <p class="lede">
+        Systems and storage picks for US renters in small homes — laundry closets,
+        tiny pantries, small closets, bathrooms, entryways and bedrooms.
+        No drilling, no renovation, nothing your landlord would object to.
+      </p>
+      <p><a href="/start-here/">Start here — the 10 things to buy first →</a></p>
+    </section>
+
+    <h2>Pick a room</h2>
+    <div class="grid">
+      {HUBS.map((h) => (
+        <a class="card" href={`/${h.slug}/`}>
+          {h.image && <img src={h.image} alt={h.imageAlt ?? ""} loading="lazy" />}
+          <h3>{h.name}</h3>
+          <p>{h.tagline}</p>
+          <span class="cta">Browse {h.name} →</span>
+        </a>
+      ))}
+    </div>
+
+    {featured && (
+      <section>
+        <h2>Featured guide</h2>
+        <a class="card" href={`/${featured.data.hub}/${featured.id.split("/").pop()?.replace(/\.(md|mdx)$/, "")}/`}>
+          <span class="badge">Laundry · Guide</span>
+          <h3>{featured.data.title}</h3>
+          <p>{featured.data.description}</p>
+          <span class="cta">Read the guide →</span>
+        </a>
+      </section>
+    )}
+
+    <h2>Tools that do the measuring for you</h2>
+    <div class="grid">
+      {TOOLS.map((t) => (
+        t.status === "live" ? (
+          <a class="card" href={t.url}>
+            <span class="badge">Live tool</span>
+            <h3>{t.name}</h3>
+            <p>{t.description}</p>
+            <span class="cta">Use the calculator →</span>
+          </a>
+        ) : (
+          <div class="card">
+            <span class="badge planned">Coming soon</span>
+            <h3>{t.name}</h3>
+            <p>{t.description}</p>
+          </div>
+        )
+      ))}
+    </div>
+
+    <section>
+      <h2>How this site works</h2>
+      <ul>
+        <li><strong>Measure first.</strong> Every guide starts with the dimensions that matter, so you buy bins that fit your shelf — not bins that looked right online.</li>
+        <li><strong>Renter-friendly is a rule, not a suggestion.</strong> No drilling, no screws into tile, nothing you can't remove when you move out.</li>
+        <li><strong>Honest about testing.</strong> We say plainly when a pick comes from listing research rather than hands-on testing — and we don't print prices that will be stale tomorrow.</li>
+        <li><strong>No affiliate links yet.</strong> We are not in any affiliate program right now. When that changes, every page will say so at the top. <a href="/disclosure/">Read the disclosure</a>.</li>
+      </ul>
+    </section>
+  </div>
+</BaseLayout>

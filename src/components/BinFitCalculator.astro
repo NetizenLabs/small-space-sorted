@@ -1,0 +1,85 @@
+---
+/* Bin-Fit Calculator — the site's only JavaScript.
+   Plain vanilla JS in an inline <script>; every other page ships 0 JS.
+   Inputs are inches. We assume a 0.5" finger clearance on top and a
+   0.25" gap between bins so they can be pulled out without scraping. */
+---
+<section class="calc" aria-label="Bin-Fit Calculator">
+  <form id="bin-fit-form">
+    <fieldset>
+      <legend>Your shelf</legend>
+      <div class="row">
+        <div><label for="shelf-w">Width (in)</label><input id="shelf-w" name="shelf-w" type="number" min="4" max="96" step="0.25" value="24" required /></div>
+        <div><label for="shelf-d">Depth (in)</label><input id="shelf-d" name="shelf-d" type="number" min="4" max="48" step="0.25" value="12" required /></div>
+        <div><label for="shelf-h">Height — clear space above the shelf (in)</label><input id="shelf-h" name="shelf-h" type="number" min="4" max="48" step="0.25" value="12" required /></div>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>The bin you are considering</legend>
+      <div class="row">
+        <div><label for="bin-w">Bin width (in)</label><input id="bin-w" name="bin-w" type="number" min="2" max="48" step="0.25" value="11" required /></div>
+        <div><label for="bin-d">Bin depth (in)</label><input id="bin-d" name="bin-d" type="number" min="2" max="48" step="0.25" value="11" required /></div>
+        <div><label for="bin-h">Bin height (in)</label><input id="bin-h" name="bin-h" type="number" min="2" max="48" step="0.25" value="9" required /></div>
+      </div>
+      <p class="muted"><small>Measure the bin's outside dimensions, not the listed size — handles and lids add up to an inch. Leave 0.5&quot; of finger space above the bin; the calculator adds that automatically.</small></p>
+    </fieldset>
+    <button type="submit">How many bins fit?</button>
+  </form>
+  <div id="bin-fit-result" class="calc-result" aria-live="polite"></div>
+</section>
+
+<script>
+  const form = document.getElementById("bin-fit-form");
+  const result = document.getElementById("bin-fit-result");
+  const TOP_CLEARANCE = 0.5; // inches of finger space above a bin
+  const GAP = 0.25; // inches between bins so they pull out freely
+
+  function fit(sW, sD, sH, bW, bD, bH) {
+    const across = Math.max(0, Math.floor((sW + GAP) / (bW + GAP)));
+    const deep = Math.max(0, Math.floor((sD + GAP) / (bD + GAP)));
+    const stack = Math.max(0, Math.floor((sH - TOP_CLEARANCE) / bH));
+    return { across, deep, stack, total: across * deep * stack };
+  }
+
+  function fmt(n) { return Number.isInteger(n) ? String(n) : n.toFixed(2).replace(/0$/, ""); }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const v = (id) => parseFloat(document.getElementById(id).value);
+    const sW = v("shelf-w"), sD = v("shelf-d"), sH = v("shelf-h");
+    const bW = v("bin-w"), bD = v("bin-d"), bH = v("bin-h");
+    if ([sW, sD, sH, bW, bD, bH].some((n) => !isFinite(n) || n <= 0)) {
+      result.innerHTML = "<p><strong>Check your numbers</strong> — every measurement needs to be a positive number of inches.</p>";
+      return;
+    }
+    // Try both orientations; a bin turned 90° often fits better.
+    const normal = fit(sW, sD, sH, bW, bD, bH);
+    const rotated = fit(sW, sD, sH, bD, bW, bH);
+    const best = rotated.total > normal.total ? { ...rotated, rotated: true } : { ...normal, rotated: false };
+    const usedArea = best.across * bW * best.deep * bD;
+    const shelfArea = sW * sD;
+    const waste = Math.max(0, Math.round((1 - usedArea / shelfArea) * 100));
+    const leftoverW = fmt(Math.max(0, sW - best.across * bW - (best.across - 1) * GAP));
+    const leftoverH = fmt(Math.max(0, sH - TOP_CLEARANCE - best.stack * bH));
+
+    if (best.total === 0) {
+      result.innerHTML = `<p class="big">0 bins fit.</p>
+        <p>That bin is too big for this shelf in every direction. Try a bin at least ${fmt(bW - sW > 0 ? bW - sW : 0)}&quot; narrower, or measure the shelf again — the most common mistake is measuring the opening instead of the shelf itself.</p>`;
+      return;
+    }
+    const boxes = Array.from({ length: Math.min(best.across * best.deep, 24) }, (_, i) => `<span class="bin">${i + 1}</span>`).join("");
+    result.innerHTML = `
+      <p class="big">${best.total} bin${best.total === 1 ? "" : "s"} fit${best.total === 1 ? "s" : ""}.</p>
+      <p><strong>Layout:</strong> ${best.across} across × ${best.deep} deep${best.stack > 1 ? ` × ${best.stack} stacked` : ""}${best.rotated ? " — with the bin turned 90° (that fits better here)" : ""}.</p>
+      <div class="diagram" aria-hidden="true">${boxes}</div>
+      <p class="muted"><small>Diagram shows one layer, viewed from above. ${best.across * best.deep} bins per layer.</small></p>
+      <ul>
+        <li><strong>Wasted shelf space: ${waste}%</strong> of the shelf footprint is empty. Under 15% is a good fit; over 30% means a narrower or shallower bin would use the shelf better.</li>
+        <li><strong>Leftover width:</strong> ${leftoverW}&quot; — enough for a slim bottle or a rolled towel, not another bin.</li>
+        <li><strong>Leftover height:</strong> ${leftoverH}&quot; above the top bin${best.stack > 1 ? " (after stacking)" : ""} — keep at least 0.5&quot; so you can lift a bin out.</li>
+        ${best.deep > 1 ? "<li><strong>Warning:</strong> bins two deep hide the back row. Put rarely-used things at the back, or choose a shallower bin so everything is one row deep.</li>" : ""}
+        ${best.stack > 1 ? "<li><strong>Stacking note:</strong> only stack bins with lids, and put the heaviest at the bottom. Open-top bins stack badly and tip when pulled out.</li>" : ""}
+      </ul>
+      <p>Next step: measure a second shelf the same way, or read <a href="/laundry/small-laundry-room-organization/">the laundry system guide</a> to see where these bins go.</p>`;
+  });
+</script>

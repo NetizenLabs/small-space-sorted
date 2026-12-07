@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { TOOLS } from "../../data/site";
+---
+<BaseLayout
+  title="Tools"
+  description="Free tools for small-space organization: the Bin-Fit Calculator, and the Closet Planner and Pantry Jar Calculator coming next."
+>
+  <div class="wrap-wide">
+    <h1>Tools</h1>
+    <p class="lede">Small calculators that answer one question properly — before you spend money on bins, hangers or jars that don't fit.</p>
+    <div class="grid">
+      {TOOLS.map((t) => (
+        t.status === "live" ? (
+          <a class="card" href={t.url}>
+            <span class="badge">Live tool</span>
+            <h3>{t.name}</h3>
+            <p>{t.description}</p>
+            <span class="cta">Use it →</span>
+          </a>
+        ) : (
+          <div class="card">
+            <span class="badge planned">Coming soon</span>
+            <h3>{t.name}</h3>
+            <p>{t.description}</p>
+          </div>
+        )
+      ))}
+    </div>
+    <p>Every tool runs in your browser — nothing you type is sent anywhere. Results are a starting point: measure twice, buy once.</p>
+  </div>
+</BaseLayout>
