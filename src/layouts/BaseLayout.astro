@@ -24,6 +24,9 @@ const current = Astro.url.pathname;
     {SITE.pinterestVerification && (
       <meta name="p:domain_verify" content={SITE.pinterestVerification} />
     )}
+    {SITE.bingVerification && (
+      <meta name="msvalidate.01" content={SITE.bingVerification} />
+    )}
     <link rel="canonical" href={url} />
     <meta property="og:type" content={type} />
     <meta property="og:site_name" content={SITE.name} />

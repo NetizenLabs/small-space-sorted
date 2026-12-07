@@ -9,6 +9,11 @@ export const SITE = {
   // non-empty. Left blank until the token is retrieved from Pinterest —
   // do NOT invent a token.
   pinterestVerification: "b60975026569656e6299bfe9509fd77a",
+  // Bing Webmaster Tools verification: meta tag msvalidate.01, from Bing
+  // Webmaster Tools (site added 7 Dec 2026 as www.smallspacesorted.site,
+  // status "Not verified"). BaseLayout renders it only when non-empty.
+  // Do NOT invent a token.
+  bingVerification: "E1A6CEC20266C72B5ECEFD9A31FD8C7B",
   description:
     "Home organization for small spaces: laundry closets, tiny pantries, small closets, bathrooms, entryways and bedrooms — systems and storage picks for US renters, no drilling, no renovation.",
 };
