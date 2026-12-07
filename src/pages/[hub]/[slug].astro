@@ -39,6 +39,12 @@ const jsonLd = {
       Published {entry.data.pubDate.toISOString().slice(0, 10)}
       {entry.data.updatedDate ? ` · Updated ${entry.data.updatedDate.toISOString().slice(0, 10)}` : ""}
     </p>
+    {entry.data.image && (
+      <figure class="hero-image">
+        <img src={entry.data.image} alt={entry.data.imageAlt ?? ""} width={entry.data.imageWidth} height={entry.data.imageHeight} decoding="async" />
+        {entry.data.imageCredit && <figcaption>Photo: {entry.data.imageCredit}</figcaption>}
+      </figure>
+    )}
     <Disclosure />
     <Content />
     <hr />

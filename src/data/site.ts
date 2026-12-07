@@ -53,6 +53,10 @@ export const HUBS: {
     tagline: "A closet, a corner, or a shared laundry room — sorted.",
     intro:
       "Laundry is where small-space living hurts most: one washer, one dryer, no counter, and detergent bottles on the floor. Our laundry system splits the job into four zones — wash, dry, fold, store — and fits each one into whatever space you actually have, with no drilling and nothing a landlord would object to.",
+    image: "/images/laundry-room.jpg",
+    imageAlt: "A compact laundry and utility room with wire shelving and a red coat",
+    imageWidth: 1600,
+    imageHeight: 1067,
   },
   {
     slug: "pantry-kitchen",
@@ -73,6 +77,10 @@ export const HUBS: {
     tagline: "The renter-friendly closet system that actually fits.",
     intro:
       "A small closet fails when everything is hung and nothing is zoned. These guides measure first, then choose: slim hangers for hanging, bins sized to your shelf (use the Bin-Fit Calculator), and a fold-and-store zone for the rest — all removable when you move out.",
+    image: "/images/closet-organized.jpg",
+    imageAlt: "A tidy closet with folded clothes on a shelf above a row of hangers",
+    imageWidth: 1600,
+    imageHeight: 1200,
   },
   {
     slug: "bathroom",
@@ -93,6 +101,10 @@ export const HUBS: {
     tagline: "Shoes, coats and keys in three feet.",
     intro:
       "An entryway in a small home is often just a wall by the door. These guides give every arrival a home — slim shoe storage, renter-friendly hooks, and a keys-and-mail spot — so clutter stops at the door instead of spreading through the apartment.",
+    image: "/images/entryway-mudroom.jpg",
+    imageAlt: "A bright entryway mudroom with walnut storage modules, a floating bench and open cubbies",
+    imageWidth: 1600,
+    imageHeight: 1067,
   },
   {
     slug: "small-bedroom",
@@ -101,6 +113,10 @@ export const HUBS: {
     tagline: "Under-bed, closet and wall — every inch working.",
     intro:
       "In a small bedroom the bed takes the floor, so storage has to go under it, behind the door, and up the wall. These guides cover under-bed storage that actually slides, bedside storage for tiny rooms, and cube shelves that fit a bedroom wall without crowding it.",
+    image: "/images/small-bedroom.jpg",
+    imageAlt: "A bright, compact bedroom with a single bed, wood panelling and a window",
+    imageWidth: 1600,
+    imageHeight: 1067,
   },
 ];
 

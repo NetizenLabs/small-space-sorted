@@ -20,6 +20,16 @@ const articles = defineCollection({
     updatedDate: z.coerce.date().optional(),
     draft: z.boolean().default(false),
     outline: z.array(z.string()).default([]),
+    // Hero photo (real photography only, per brand guidelines).
+    // File lives in public/images/; width/height are the real pixel
+    // dimensions, rendered as attributes so the page does not shift
+    // while the image loads. imageCredit names the photographer/source
+    // and is shown under the photo.
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
+    imageCredit: z.string().optional(),
+    imageWidth: z.number().optional(),
+    imageHeight: z.number().optional(),
   }),
 });
 

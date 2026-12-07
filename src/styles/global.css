@@ -63,6 +63,11 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2.5em 0; }
 }
 .main-nav a:hover, .main-nav a[aria-current="page"] { background: var(--sage-tint); color: var(--sage-dark); }
 
+/* Hero photo on article pages */
+.hero-image { margin: 1.5rem 0; }
+.hero-image img { width: 100%; max-height: 540px; object-fit: cover; }
+.hero-image figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+
 /* Layout */
 .wrap { max-width: var(--max); margin: 0 auto; padding: 2rem 1.25rem 3rem; }
 .wrap-wide { max-width: var(--max-wide); margin: 0 auto; padding: 2rem 1.25rem 3rem; }
