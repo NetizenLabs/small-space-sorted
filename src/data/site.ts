@@ -3,6 +3,12 @@ export const SITE = {
   tagline: "Small spaces, sorted — renter-friendly organization that actually fits.",
   domain: "smallspacesorted.site",
   url: "https://www.smallspacesorted.site",
+  // Pinterest website claim: paste the verification token Pinterest gives
+  // in Settings > Claim website (HTML tag method) here, e.g.
+  // "a1b2c3d4e5f6...". BaseLayout renders the meta tag only when this is
+  // non-empty. Left blank until the token is retrieved from Pinterest —
+  // do NOT invent a token.
+  pinterestVerification: "b60975026569656e6299bfe9509fd77a",
   description:
     "Home organization for small spaces: laundry closets, tiny pantries, small closets, bathrooms, entryways and bedrooms — systems and storage picks for US renters, no drilling, no renovation.",
 };
