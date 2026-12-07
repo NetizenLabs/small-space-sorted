@@ -5,6 +5,11 @@ import { getCollection } from "astro:content";
 
 const articles = await getCollection("articles", ({ data }) => !data.draft);
 const featured = articles.find((a) => a.id.startsWith("laundry/"));
+const slugOf = (id: string) => id.split("/").pop()?.replace(/\.(md|mdx)$/, "") ?? id;
+const guideGroups = HUBS.map((hub) => ({
+  hub,
+  items: articles.filter((a) => a.data.hub === hub.slug),
+})).filter((g) => g.items.length > 0);
 ---
 <BaseLayout title={SITE.name} description={SITE.description}>
   <div class="wrap-wide">
@@ -42,6 +47,26 @@ const featured = articles.find((a) => a.id.startsWith("laundry/"));
         </a>
       </section>
     )}
+
+    <section>
+      <h2>Latest guides</h2>
+      <p>Every guide on the site — grouped by room, so you can jump straight to the one you need.</p>
+      {guideGroups.map((group) => (
+        <div>
+          <h3>{group.hub.name}</h3>
+          <div class="grid">
+            {group.items.map((a) => (
+              <a class="card" href={`/${a.data.hub}/${slugOf(a.id)}/`}>
+                <span class="badge">{a.data.type}</span>
+                <h3>{a.data.title}</h3>
+                <p>{a.data.description}</p>
+                <span class="cta">Read →</span>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+    </section>
 
     <h2>Tools that do the measuring for you</h2>
     <div class="grid">
