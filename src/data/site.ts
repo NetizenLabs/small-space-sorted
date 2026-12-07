@@ -2,7 +2,7 @@ export const SITE = {
   name: "Small Space Sorted",
   tagline: "Small spaces, sorted — renter-friendly organization that actually fits.",
   domain: "smallspacesorted.site",
-  url: "https://smallspacesorted.site",
+  url: "https://www.smallspacesorted.site",
   description:
     "Home organization for small spaces: laundry closets, tiny pantries, small closets, bathrooms, entryways and bedrooms — systems and storage picks for US renters, no drilling, no renovation.",
 };
