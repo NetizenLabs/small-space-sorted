@@ -20,9 +20,9 @@
   --shadow-md: 0 2px 4px rgba(35, 35, 35, 0.06), 0 12px 28px rgba(35, 35, 35, 0.1);
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: clip; }
 body {
-  margin: 0;
+  margin: 0; overflow-x: clip;
   background: var(--bg);
   color: var(--ink);
   font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -124,6 +124,19 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2.5em 0; }
 }
 .kicker::before { content: ""; flex: 0 0 2.5rem; width: 2.5rem; height: 3px; background: var(--sage); border-radius: 2px; }
 
+/* Photo-led hero (round 2) — split layout: copy left, real photo right.
+   The photo is a real room photo from public/images/, never generated. */
+.hero-split { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 2.25rem; align-items: center; }
+.hero-copy .lede { max-width: 52ch; }
+.hero-photo { position: relative; margin: 0; }
+.hero-photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; box-shadow: var(--shadow-md); }
+.hero-photo-chip {
+  position: absolute; left: 0.75rem; bottom: 0.75rem;
+  background: var(--sage-dark); color: #fff;
+  font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 0.3rem 0.65rem; border-radius: 999px;
+}
+
 /* Cards / grids — depth system: soft shadow, hover lift. */
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
 .card {
@@ -136,7 +149,7 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2.5em 0; }
 .card h3 { margin: 0; font-size: 1.15rem; }
 .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
 .card .cta { color: var(--sage-dark); font-weight: 700; margin-top: auto; padding-top: 0.5rem; }
-.card img { margin: -1.25rem -1.25rem 0.75rem; border-radius: 14px 14px 0 0; width: calc(100% + 2.5rem); max-width: none; }
+.card img { margin: -1.25rem -1.25rem 0.75rem; border-radius: 14px 14px 0 0; width: calc(100% + 2.5rem); max-width: none; aspect-ratio: 4 / 3; object-fit: cover; }
 .badge {
   display: inline-block; background: var(--sage-dark); color: #fff; font-size: 0.75rem; font-weight: 800;
   letter-spacing: 0.06em; text-transform: uppercase; padding: 0.2rem 0.55rem; border-radius: 999px; width: fit-content;
@@ -235,9 +248,56 @@ table.compare caption { text-align: left; font-weight: 700; padding-bottom: 0.5r
 .skip-link { position: absolute; left: -9999px; }
 .skip-link:focus { position: static; background: var(--sage-dark); color: #fff; padding: 0.5rem 1rem; }
 
+/* Shop-grade card media (round 2) — image-led cards with a uniform 4/3
+   ratio and an honest badge chip on the photo, like a shop grid's badge.
+   The badge states only true things ("Renter-friendly"). */
+.card-media-img { position: relative; display: block; margin: -1.25rem -1.25rem 0.75rem; border-radius: 14px 14px 0 0; overflow: hidden; }
+.card-media-img img { margin: 0; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 0; }
+.card-img-badge {
+  position: absolute; left: 0.75rem; top: 0.75rem;
+  background: var(--sage-dark); color: #fff;
+  font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 0.25rem 0.6rem; border-radius: 999px;
+}
+
+/* Full-bleed section bands (round 2) — rhythm like the reference
+   prototype: alternating tint / white / dark. Content re-centred by
+   .band-inner so it aligns with the rest of the page. */
+.band { margin: 2.5rem calc(50% - 50vw); padding: 2.75rem 0; }
+.band-inner { max-width: var(--max-wide); margin: 0 auto; padding: 0 1.25rem; }
+.band h2 { margin-top: 0; }
+.band-tint { background: var(--sage-tint); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.band-dark { background: var(--sage-dark); color: #fff; }
+.band-dark h2, .band-dark h3 { color: #fff; }
+.band-dark p { color: #fff; }
+.kicker-light { color: #fff; }
+.kicker-light::before { background: #fff; }
+.manifesto-line {
+  font-family: "Archivo", "Inter", system-ui, sans-serif; font-weight: 800;
+  font-size: clamp(1.7rem, 4.5vw, 2.6rem); letter-spacing: -0.02em; line-height: 1.15;
+  margin: 0 0 0.4rem; color: #fff;
+}
+.manifesto-line:last-child { margin-bottom: 0; }
+
+/* "How this site works" as a three-column why-strip (round 2) — the same
+   words as before, presentation only. */
+.why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 1.5rem 0; }
+.why-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow-sm); }
+.why-item h3 { margin-top: 0; font-size: 1.1rem; }
+.why-item p { margin-bottom: 0; }
+
+/* Trust strip (round 2) — honest claims only, above the footer on every
+   page except the homepage (the homepage's why-strip already says them). */
+.trust-strip { border-top: 1px solid var(--border); background: var(--bg); }
+.trust-inner { max-width: var(--max-wide); margin: 0 auto; padding: 2rem 1.25rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.trust-title { font-family: "Archivo", "Inter", system-ui, sans-serif; font-weight: 800; font-size: 1rem; margin: 0 0 0.25rem; }
+.trust-title::before { content: ""; display: inline-block; width: 10px; height: 10px; background: var(--sage); border-radius: 3px; margin-right: 0.5rem; }
+.trust-item p:last-child { margin-bottom: 0; }
+
 /* Mobile nav: hamburger below 900px; nav becomes a dropdown panel. */
 @media (max-width: 900px) {
   .nav-toggle { display: inline-flex; }
+  .hero-split { grid-template-columns: 1fr; gap: 1.5rem; }
   .site-header-inner { flex-wrap: wrap; }
   .main-nav {
     display: none; margin-left: 0; flex-basis: 100%; order: 3;
@@ -258,6 +318,9 @@ table.compare caption { text-align: left; font-weight: 700; padding-bottom: 0.5r
   .calc .row { grid-template-columns: 1fr; }
   .hero { padding: 2rem 1.25rem 1.75rem; }
   .site-footer-inner { grid-template-columns: 1fr; }
+  .band { padding: 2rem 0; margin-top: 2rem; margin-bottom: 2rem; }
+  .why-grid { grid-template-columns: 1fr; }
+  .trust-inner { grid-template-columns: 1fr; gap: 1rem; }
 }
 
 @media (max-width: 400px) {
