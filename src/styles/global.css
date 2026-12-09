@@ -97,7 +97,8 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 2.5em 0; }
 .btn-ghost:hover { background: var(--sage-tint); border-color: var(--sage-dark); color: var(--sage-dark); }
 
 /* Header / nav — sticky, sage top rule, brand + nav on one line.
-   Below 900px the nav collapses behind a hamburger toggle. */
+   Below 1050px the nav collapses behind a hamburger toggle: the 8-link
+   row needs ~1000px to fit, so at 901–1050px it clipped the last link. */
 .site-header {
   position: sticky; top: 0; z-index: 40;
   background: var(--bg);
@@ -356,10 +357,10 @@ table.compare caption { text-align: left; font-weight: 700; padding-bottom: 0.5r
 .trust-title::before { content: ""; display: inline-block; width: 10px; height: 10px; background: var(--sage); border-radius: 3px; margin-right: 0.5rem; }
 .trust-item p:last-child { margin-bottom: 0; }
 
-/* Mobile nav: hamburger below 900px; nav becomes a dropdown panel. */
-@media (max-width: 900px) {
+/* Nav collapse: hamburger up to 1050px; nav becomes a dropdown panel.
+   (Split out from the 900px block: only the nav needs the wider break.) */
+@media (max-width: 1050px) {
   .nav-toggle { display: inline-flex; }
-  .hero-split { grid-template-columns: 1fr; gap: 1.5rem; }
   .site-header-inner { flex-wrap: wrap; }
   .main-nav {
     display: none; margin-left: 0; flex-basis: 100%; order: 3;
@@ -371,6 +372,11 @@ table.compare caption { text-align: left; font-weight: 700; padding-bottom: 0.5r
     font-size: 1rem; padding: 0.7rem 0.75rem; min-height: 48px;
     border-top: 1px solid var(--border);
   }
+}
+
+/* Mobile layout: hero stacks, footer 2-col, hub sidebar stacks. */
+@media (max-width: 900px) {
+  .hero-split { grid-template-columns: 1fr; gap: 1.5rem; }
   .site-footer-inner { grid-template-columns: 1fr 1fr; gap: 1.5rem 2rem; }
   .hub-layout { grid-template-columns: 1fr; gap: 1.5rem; }
   .hub-sidebar {
