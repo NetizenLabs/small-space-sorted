@@ -83,6 +83,24 @@ const current = Astro.url.pathname;
     <main id="main">
       <slot />
     </main>
+    {current !== "/" && (
+      <section class="trust-strip" aria-label="Our promises">
+        <div class="trust-inner">
+          <div class="trust-item">
+            <p class="trust-title">Measure first</p>
+            <p class="muted">Every guide starts with the dimensions that matter, so you buy bins that fit your shelf — not bins that looked right online.</p>
+          </div>
+          <div class="trust-item">
+            <p class="trust-title">Renter-friendly</p>
+            <p class="muted">No drilling, no screws into tile, nothing you can't remove when you move out.</p>
+          </div>
+          <div class="trust-item">
+            <p class="trust-title">Honest about testing</p>
+            <p class="muted">We say plainly when a pick comes from listing research rather than hands-on testing — and we don't print prices that will be stale tomorrow.</p>
+          </div>
+        </div>
+      </section>
+    )}
     <footer class="site-footer">
       <div class="site-footer-inner">
         <div class="footer-brand">
