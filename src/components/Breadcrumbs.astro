@@ -1,0 +1,38 @@
+---
+// Breadcrumbs — shop-style trail (Home / Room / Article), like the Beauty
+// Shop reference. Labels are the pages' existing titles; every href is an
+// existing URL — nothing new is linked. The last item is the current page
+// (a span, not a link); its URL is included in the JSON-LD only.
+interface Crumb {
+  label: string;
+  href: string;
+}
+interface Props {
+  items: Crumb[];
+}
+const { items } = Astro.props;
+const SITE_URL = "https://www.smallspacesorted.site";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: items.map((c, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    name: c.label,
+    item: SITE_URL + c.href,
+  })),
+};
+const last = items.length - 1;
+---
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    {items.map((c, i) =>
+      i === last ? (
+        <li><span aria-current="page">{c.label}</span></li>
+      ) : (
+        <li><a href={c.href}>{c.label}</a></li>
+      )
+    )}
+  </ol>
+</nav>
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
