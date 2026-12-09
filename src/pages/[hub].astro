@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
 import { HUBS, type HubSlug } from "../data/site";
 import { getCollection } from "astro:content";
 
@@ -20,48 +21,67 @@ const slugOf = (id: string) => id.split("/").pop()?.replace(/\.(md|mdx)$/, "") ?
 ---
 <BaseLayout title={`${hub.name} Organization for Small Spaces`} description={hub.intro}>
   <div class="wrap-wide">
+    <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: hub.name, href: `/${hub.slug}/` }]} />
     <p class="kicker">{hub.name}</p>
     <h1>{hub.name} organization for small spaces</h1>
     <p class="lede">{hub.tagline}</p>
     <p>{hub.intro}</p>
     {hub.image && <img src={hub.image} alt={hub.imageAlt ?? ""} width={hub.imageWidth} height={hub.imageHeight} decoding="async" />}
 
-    <h2>Guides &amp; picks</h2>
-    {published.length === 0 ? (
-      <p>No guides published in this room yet — the first ones are being written now. See what's coming below.</p>
-    ) : (
-      <div class="grid">
-        {published.map((a) => (
-          <a class="card" href={`/${a.data.hub}/${slugOf(a.id)}/`}>
-            <span class="badge">{a.data.type}</span>
-            <h3>{a.data.title}</h3>
-            <p>{a.data.description}</p>
-            <span class="cta">Read →</span>
-          </a>
-        ))}
-      </div>
-    )}
-
-    {planned.length > 0 && (
-      <section>
-        <h2>Coming next in {hub.name}</h2>
-        <ul>
-          {planned.map((a) => (
-            <li>
-              <strong>{a.data.title}</strong> — {a.data.description}
-              {a.data.outline.length > 0 && (
-                <ul>
-                  {a.data.outline.map((o) => <li>{o}</li>)}
-                </ul>
-              )}
-            </li>
+    <div class="hub-layout">
+      <aside class="hub-sidebar" aria-label="Browse rooms">
+        <p class="sidebar-heading">Rooms</p>
+        <nav class="sidebar-nav" aria-label="Rooms">
+          {HUBS.map((h) => (
+            <a href={`/${h.slug}/`} aria-current={h.slug === hub.slug ? "page" : undefined}>{h.name}</a>
           ))}
-        </ul>
-        <p class="muted">These pages are outlines for now. Publishing one means writing the full guide, measuring the products, and passing the same checks as the live pages — not just filling in the title.</p>
-      </section>
-    )}
+        </nav>
+        <p class="sidebar-heading">Start</p>
+        <nav class="sidebar-nav" aria-label="Start">
+          <a href="/start-here/">Start Here</a>
+          <a href="/tools/">Tools</a>
+        </nav>
+      </aside>
 
-    <p><a href="/tools/bin-fit-calculator/">Measure your shelf first with the Bin-Fit Calculator →</a></p>
-    <p><a href="/">← All rooms</a></p>
+      <div class="hub-main">
+        <h2>Guides &amp; picks</h2>
+        {published.length === 0 ? (
+          <p>No guides published in this room yet — the first ones are being written now. See what's coming below.</p>
+        ) : (
+          <div class="grid">
+            {published.map((a) => (
+              <a class="card" href={`/${a.data.hub}/${slugOf(a.id)}/`}>
+                <span class="badge">{a.data.type}</span>
+                <h3>{a.data.title}</h3>
+                <p>{a.data.description}</p>
+                <span class="cta">Read →</span>
+              </a>
+            ))}
+          </div>
+        )}
+
+        {planned.length > 0 && (
+          <section>
+            <h2>Coming next in {hub.name}</h2>
+            <ul>
+              {planned.map((a) => (
+                <li>
+                  <strong>{a.data.title}</strong> — {a.data.description}
+                  {a.data.outline.length > 0 && (
+                    <ul>
+                      {a.data.outline.map((o) => <li>{o}</li>)}
+                    </ul>
+                  )}
+                </li>
+              ))}
+            </ul>
+            <p class="muted">These pages are outlines for now. Publishing one means writing the full guide, measuring the products, and passing the same checks as the live pages — not just filling in the title.</p>
+          </section>
+        )}
+
+        <p><a href="/tools/bin-fit-calculator/">Measure your shelf first with the Bin-Fit Calculator →</a></p>
+        <p><a href="/">← All rooms</a></p>
+      </div>
+    </div>
   </div>
 </BaseLayout>
