@@ -68,7 +68,10 @@ const current = Astro.url.pathname;
           <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
           Small Space Sorted
         </a>
-        <nav class="main-nav" aria-label="Rooms">
+        <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Menu">
+          <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+        </button>
+        <nav class="main-nav" id="main-nav" aria-label="Rooms" data-open="false">
           {HUBS.map((h) => (
             <a href={`/${h.slug}/`} aria-current={current === `/${h.slug}/` ? "page" : undefined}>{h.short}</a>
           ))}
@@ -82,23 +85,35 @@ const current = Astro.url.pathname;
     </main>
     <footer class="site-footer">
       <div class="site-footer-inner">
-        <div>
+        <div class="footer-brand">
           <p class="signature">
             <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
             Small Space Sorted
           </p>
           <p class="muted">Small spaces, sorted — renter-friendly organization that actually fits.</p>
         </div>
-        <nav aria-label="Footer">
+        <nav class="footer-col" aria-label="Rooms">
+          <p class="footer-heading">Rooms</p>
+          {HUBS.map((h) => (
+            <a href={`/${h.slug}/`}>{h.name}</a>
+          ))}
+        </nav>
+        <nav class="footer-col" aria-label="Explore">
+          <p class="footer-heading">Explore</p>
           <a href="/start-here/">Start Here</a>
           <a href="/tools/">Tools</a>
+          <a href="/laundry/small-laundry-room-organization/">Laundry System</a>
           <a href="/about/">About Us</a>
           <a href="/contact/">Contact</a>
+        </nav>
+        <nav class="footer-col" aria-label="Site information">
+          <p class="footer-heading">Site information</p>
           <a href="/disclosure/">Affiliate Disclosure</a>
           <a href="/privacy/">Privacy Policy</a>
           <a href="/terms/">Terms &amp; Conditions</a>
-          <a href="/laundry/small-laundry-room-organization/">Laundry System</a>
         </nav>
+      </div>
+      <div class="site-footer-bottom">
         <p class="muted"><small>© 2026 Small Space Sorted. As an Amazon Associate, we earn from qualifying purchases; see our disclosure.</small></p>
       </div>
     </footer>
@@ -106,6 +121,29 @@ const current = Astro.url.pathname;
       <p>We use cookies to see how this site is used (Microsoft Clarity) and to remember that you dismissed this notice. Read our <a href="/privacy/">Privacy Policy</a>.</p>
       <button type="button" id="cookie-notice-dismiss">Got it</button>
     </div>
+    <script>
+      (function () {
+        var toggle = document.getElementById("nav-toggle");
+        var nav = document.getElementById("main-nav");
+        if (!toggle || !nav) return;
+        function setOpen(open) {
+          nav.setAttribute("data-open", open ? "true" : "false");
+          toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        }
+        toggle.addEventListener("click", function () {
+          setOpen(nav.getAttribute("data-open") !== "true");
+        });
+        nav.addEventListener("click", function (e) {
+          if (e.target.closest("a")) setOpen(false);
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") { setOpen(false); toggle.focus(); }
+        });
+        var mq = window.matchMedia("(min-width: 901px)");
+        var onMQ = function () { if (mq.matches) setOpen(false); };
+        if (mq.addEventListener) mq.addEventListener("change", onMQ);
+      })();
+    </script>
     <script>
       (function () {
         var notice = document.getElementById("cookie-notice");
