@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import Disclosure from "../../components/Disclosure.astro";
+import { HUBS } from "../../data/site";
 import { getCollection, render } from "astro:content";
 
 export async function getStaticPaths() {
@@ -13,6 +15,8 @@ export async function getStaticPaths() {
 
 const { entry, slug } = Astro.props;
 const { Content } = await render(entry);
+const hub = HUBS.find((h) => h.slug === entry.data.hub);
+const hubName = hub?.name ?? entry.data.hub.replace("-", " & ");
 const updated = entry.data.updatedDate ?? entry.data.pubDate;
 const jsonLd = {
   "@context": "https://schema.org",
@@ -33,7 +37,14 @@ const jsonLd = {
   jsonLd={jsonLd}
 >
   <div class="wrap">
-    <p class="kicker"><a href={`/${entry.data.hub}/`}>{entry.data.hub.replace("-", " & ")}</a> · {entry.data.type}</p>
+    <Breadcrumbs
+      items={[
+        { label: "Home", href: "/" },
+        { label: hubName, href: `/${entry.data.hub}/` },
+        { label: entry.data.title, href: `/${entry.data.hub}/${slug}/` },
+      ]}
+    />
+    <p class="kicker">{hubName} · {entry.data.type}</p>
     <h1>{entry.data.title}</h1>
     <p class="meta">
       Published {entry.data.pubDate.toISOString().slice(0, 10)}
