@@ -13,22 +13,33 @@ const guideGroups = HUBS.map((hub) => ({
 ---
 <BaseLayout title={SITE.name} description={SITE.description}>
   <div class="wrap-wide">
-    <section class="hero">
-      <p class="kicker">Home organization for small spaces</p>
-      <h1>Small spaces, sorted.</h1>
-      <p class="lede">
-        Systems and storage picks for US renters in small homes — laundry closets,
-        tiny pantries, small closets, bathrooms, entryways and bedrooms.
-        No drilling, no renovation, nothing your landlord would object to.
-      </p>
-      <p class="hero-cta"><a class="btn" href="/start-here/">Start here — the 10 things to buy first →</a></p>
+    <section class="hero hero-split">
+      <div class="hero-copy">
+        <p class="kicker">Home organization for small spaces</p>
+        <h1>Small spaces, sorted.</h1>
+        <p class="lede">
+          Systems and storage picks for US renters in small homes — laundry closets,
+          tiny pantries, small closets, bathrooms, entryways and bedrooms.
+          No drilling, no renovation, nothing your landlord would object to.
+        </p>
+        <p class="hero-cta"><a class="btn" href="/start-here/">Start here — the 10 things to buy first →</a></p>
+      </div>
+      <figure class="hero-photo">
+        <img src="/images/closet-system.jpg" alt="A bright closet system with clothes sorted by colour, folded stacks and closed storage" width="1600" height="1067" fetchpriority="high" decoding="async" />
+        <figcaption class="hero-photo-chip">Renter-friendly · No drilling</figcaption>
+      </figure>
     </section>
 
     <h2>Pick a room</h2>
     <div class="grid">
       {HUBS.map((h) => (
         <a class="card" href={`/${h.slug}/`}>
-          {h.image && <img src={h.image} alt={h.imageAlt ?? ""} width={h.imageWidth} height={h.imageHeight} loading="lazy" decoding="async" />}
+          {h.image && (
+            <span class="card-media-img">
+              <img src={h.image} alt={h.imageAlt ?? ""} width={h.imageWidth} height={h.imageHeight} loading="lazy" decoding="async" />
+              <span class="card-img-badge">Renter-friendly</span>
+            </span>
+          )}
           <h3>{h.name}</h3>
           <p>{h.tagline}</p>
           <span class="cta">Browse {h.name} →</span>
@@ -37,14 +48,16 @@ const guideGroups = HUBS.map((hub) => ({
     </div>
 
     {featured && (
-      <section>
-        <h2>Featured guide</h2>
-        <a class="card" href={`/${featured.data.hub}/${featured.id.split("/").pop()?.replace(/\.(md|mdx)$/, "")}/`}>
-          <span class="badge">Laundry · Guide</span>
-          <h3>{featured.data.title}</h3>
-          <p>{featured.data.description}</p>
-          <span class="cta">Read the guide →</span>
-        </a>
+      <section class="band band-tint">
+        <div class="band-inner">
+          <h2>Featured guide</h2>
+          <a class="card" href={`/${featured.data.hub}/${featured.id.split("/").pop()?.replace(/\.(md|mdx)$/, "")}/`}>
+            <span class="badge">Laundry · Guide</span>
+            <h3>{featured.data.title}</h3>
+            <p>{featured.data.description}</p>
+            <span class="cta">Read the guide →</span>
+          </a>
+        </div>
       </section>
     )}
 
@@ -68,35 +81,57 @@ const guideGroups = HUBS.map((hub) => ({
       ))}
     </section>
 
-    <h2>Tools that do the measuring for you</h2>
-    <div class="grid">
-      {TOOLS.map((t) => (
-        t.status === "live" ? (
-          <a class="card" href={t.url}>
-            <span class="badge">Live tool</span>
-            <h3>{t.name}</h3>
-            <p>{t.description}</p>
-            <span class="cta">Use the calculator →</span>
-          </a>
-        ) : (
-          <div class="card">
-            <span class="badge planned">Coming soon</span>
-            <h3>{t.name}</h3>
-            <p>{t.description}</p>
-          </div>
-        )
-      ))}
-    </div>
+    <section class="band band-dark" aria-label="The short version">
+      <div class="band-inner">
+        <p class="kicker kicker-light">Small spaces, sorted.</p>
+        <p class="manifesto-line">Measure first.</p>
+        <p class="manifesto-line">Buy once, not three times.</p>
+        <p class="manifesto-line">No drilling, no renovation.</p>
+      </div>
+    </section>
+
+    <section class="band band-tint">
+      <div class="band-inner">
+        <h2>Tools that do the measuring for you</h2>
+        <div class="grid">
+          {TOOLS.map((t) => (
+            t.status === "live" ? (
+              <a class="card" href={t.url}>
+                <span class="badge">Live tool</span>
+                <h3>{t.name}</h3>
+                <p>{t.description}</p>
+                <span class="cta">Use the calculator →</span>
+              </a>
+            ) : (
+              <div class="card">
+                <span class="badge planned">Coming soon</span>
+                <h3>{t.name}</h3>
+                <p>{t.description}</p>
+              </div>
+            )
+          ))}
+        </div>
+      </div>
+    </section>
 
     <section>
       <h2>How this site works</h2>
-      <ul>
-        <li><strong>Measure first.</strong> Every guide starts with the dimensions that matter, so you buy bins that fit your shelf — not bins that looked right online.</li>
-        <li><strong>Renter-friendly is a rule, not a suggestion.</strong> No drilling, no screws into tile, nothing you can't remove when you move out.</li>
-        <li><strong>Honest about testing.</strong> We say plainly when a pick comes from listing research rather than hands-on testing — and we don't print prices that will be stale tomorrow.</li>
-        <li><strong>Affiliate links, disclosed.</strong> We are a participant in the Amazon Associates Program. Pages with affiliate links say so at the top, and we may earn a commission if you buy through them, at no extra cost to you. <a href="/disclosure/">Read the disclosure</a>.</li>
-        <li><strong>Who we are, and the fine print.</strong> <a href="/about/">About Small Space Sorted</a> explains how articles are chosen. Our <a href="/privacy/">Privacy Policy</a> and <a href="/terms/">Terms &amp; Conditions</a> cover what the site collects and how it may be used, and our <a href="/contact/">Contact</a> page is how to reach us.</li>
-      </ul>
+      <div class="why-grid">
+        <div class="why-item">
+          <h3>Measure first.</h3>
+          <p>Every guide starts with the dimensions that matter, so you buy bins that fit your shelf — not bins that looked right online.</p>
+        </div>
+        <div class="why-item">
+          <h3>Renter-friendly is a rule, not a suggestion.</h3>
+          <p>No drilling, no screws into tile, nothing you can't remove when you move out.</p>
+        </div>
+        <div class="why-item">
+          <h3>Honest about testing.</h3>
+          <p>We say plainly when a pick comes from listing research rather than hands-on testing — and we don't print prices that will be stale tomorrow.</p>
+        </div>
+      </div>
+      <p><strong>Affiliate links, disclosed.</strong> We are a participant in the Amazon Associates Program. Pages with affiliate links say so at the top, and we may earn a commission if you buy through them, at no extra cost to you. <a href="/disclosure/">Read the disclosure</a>.</p>
+      <p><strong>Who we are, and the fine print.</strong> <a href="/about/">About Small Space Sorted</a> explains how articles are chosen. Our <a href="/privacy/">Privacy Policy</a> and <a href="/terms/">Terms &amp; Conditions</a> cover what the site collects and how it may be used, and our <a href="/contact/">Contact</a> page is how to reach us.</p>
     </section>
   </div>
 </BaseLayout>
