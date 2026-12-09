@@ -49,6 +49,38 @@ small, .muted { color: var(--muted); }
 strong { font-weight: 700; }
 hr { border: 0; border-top: 1px solid var(--border); margin: 2.5em 0; }
 
+/* Announcement bar (round 3) — slim shop-style top bar, honest evergreen
+   line only, no link, no sale claim. Scrolls away; the header stays sticky. */
+.announce-bar { background: var(--sage-dark); color: #fff; text-align: center; }
+.announce-bar p { margin: 0; padding: 0.5rem 1.25rem; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.02em; }
+
+/* Breadcrumbs (round 3) — shop-style trail: Home / Room / Article.
+   Labels are the pages' existing titles; every href is an existing URL. */
+.breadcrumbs { margin-bottom: 0.5rem; }
+.breadcrumbs ol { display: flex; flex-wrap: wrap; align-items: center; list-style: none; margin: 0; padding: 0; }
+.breadcrumbs li { display: inline-flex; align-items: center; margin-bottom: 0; }
+.breadcrumbs li + li::before { content: "/"; color: var(--muted); margin: 0 0.55rem; }
+.breadcrumbs a, .breadcrumbs span { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9rem; }
+.breadcrumbs span[aria-current="page"] { color: var(--muted); font-weight: 600; }
+
+/* Hub sidebar (round 3) — shop-style left rail on hub pages: real
+   navigation links only (rooms + Start Here + Tools). No fake filters. */
+.hub-layout { display: grid; grid-template-columns: 232px 1fr; gap: 2.5rem; align-items: start; margin-top: 2rem; }
+.hub-sidebar { position: sticky; top: 96px; }
+.sidebar-heading {
+  font-family: "Archivo", sans-serif; font-weight: 800; font-size: 0.8rem;
+  text-transform: uppercase; letter-spacing: 0.08em; color: var(--sage-dark);
+  margin: 0 0 0.5rem;
+}
+.sidebar-heading:not(:first-child) { margin-top: 1.75rem; }
+.sidebar-nav a {
+  display: flex; align-items: center; min-height: 44px;
+  color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.95rem;
+  padding: 0.55rem 0.75rem; border-radius: 8px;
+}
+.sidebar-nav a:hover { background: var(--sage-tint); color: var(--sage-dark); }
+.sidebar-nav a[aria-current="page"] { background: var(--sage-tint); color: var(--sage-dark); }
+
 /* Buttons — one system, used by the hero CTA, calculator and cookie bar.
    Sage-dark fill keeps white text at 6.79:1 (AA). */
 .btn {
@@ -222,8 +254,38 @@ table.compare caption { text-align: left; font-weight: 700; padding-bottom: 0.5r
 .cookie-notice button:hover { background: var(--ink); }
 .cookie-notice button:focus-visible { outline: 3px solid var(--sage-dark); outline-offset: 2px; }
 
-/* Footer — tinted base, four columns, bottom bar. */
-.site-footer { border-top: 1px solid var(--border); background: var(--sage-tint); }
+/* Footer — tinted body, four columns, bottom bar. Round 3: staircase
+   steps on top (shelves metaphor, from the footer reel) and a giant
+   "SORTED" wordmark whose letters fill with real room photos on hover
+   (desktop, hover-capable devices only). */
+.site-footer { border-top: 1px solid var(--border); }
+.footer-body { background: var(--sage-tint); }
+.footer-steps {
+  display: flex; align-items: flex-end; gap: 6px;
+  max-width: var(--max-wide); margin: 0 auto; padding: 0 1.25rem;
+  height: 64px;
+}
+.footer-steps span { flex: 1 1 0; background: var(--sage-dark); border-radius: 6px 6px 0 0; }
+.footer-steps span:nth-child(1) { height: 14px; }
+.footer-steps span:nth-child(2) { height: 24px; background: var(--sage); }
+.footer-steps span:nth-child(3) { height: 34px; }
+.footer-steps span:nth-child(4) { height: 44px; background: var(--sage); }
+.footer-steps span:nth-child(5) { height: 54px; }
+.footer-steps span:nth-child(6) { height: 64px; background: var(--sage); }
+.footer-word {
+  font-family: "Archivo", "Inter", system-ui, sans-serif; font-weight: 800;
+  font-size: clamp(3.4rem, 17vw, 11.5rem); letter-spacing: -0.03em; line-height: 0.85;
+  text-align: center; color: var(--sage-dark);
+  max-width: var(--max-wide); margin: 0 auto; padding: 1rem 1.25rem 0;
+  overflow: hidden; user-select: none;
+}
+.footer-word span { display: inline-block; }
+@media (hover: hover) and (min-width: 901px) {
+  .footer-word span:hover {
+    background-image: var(--photo); background-size: cover; background-position: center;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+}
 .site-footer-inner {
   max-width: var(--max-wide); margin: 0 auto; padding: 2.5rem 1.25rem 2rem;
   display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 2rem; align-items: start;
@@ -310,6 +372,19 @@ table.compare caption { text-align: left; font-weight: 700; padding-bottom: 0.5r
     border-top: 1px solid var(--border);
   }
   .site-footer-inner { grid-template-columns: 1fr 1fr; gap: 1.5rem 2rem; }
+  .hub-layout { grid-template-columns: 1fr; gap: 1.5rem; }
+  .hub-sidebar {
+    position: static; background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow-sm);
+  }
+  .sidebar-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; }
+  .footer-steps { height: 40px; gap: 4px; }
+  .footer-steps span:nth-child(1) { height: 8px; }
+  .footer-steps span:nth-child(2) { height: 14px; }
+  .footer-steps span:nth-child(3) { height: 20px; }
+  .footer-steps span:nth-child(4) { height: 26px; }
+  .footer-steps span:nth-child(5) { height: 33px; }
+  .footer-steps span:nth-child(6) { height: 40px; }
 }
 
 @media (max-width: 640px) {
@@ -318,6 +393,7 @@ table.compare caption { text-align: left; font-weight: 700; padding-bottom: 0.5r
   .calc .row { grid-template-columns: 1fr; }
   .hero { padding: 2rem 1.25rem 1.75rem; }
   .site-footer-inner { grid-template-columns: 1fr; }
+  .sidebar-nav { grid-template-columns: 1fr; }
   .band { padding: 2rem 0; margin-top: 2rem; margin-bottom: 2rem; }
   .why-grid { grid-template-columns: 1fr; }
   .trust-inner { grid-template-columns: 1fr; gap: 1rem; }
