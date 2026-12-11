@@ -11,7 +11,7 @@ const guideGroups = HUBS.map((hub) => ({
   items: articles.filter((a) => a.data.hub === hub.slug),
 })).filter((g) => g.items.length > 0);
 ---
-<BaseLayout title={SITE.name} description={SITE.description}>
+<BaseLayout title="Renter-Friendly Home Organization" description={SITE.description}>
   <div class="wrap-wide">
     <section class="hero hero-split">
       <div class="hero-copy">
@@ -51,7 +51,12 @@ const guideGroups = HUBS.map((hub) => ({
       <section class="band band-tint">
         <div class="band-inner">
           <h2>Featured guide</h2>
-          <a class="card" href={`/${featured.data.hub}/${featured.id.split("/").pop()?.replace(/\.(md|mdx)$/, "")}/`}>
+          <a class="card card-guide" href={`/${featured.data.hub}/${featured.id.split("/").pop()?.replace(/\.(md|mdx)$/, "")}/`} data-preview={featured.data.image} data-preview-alt={featured.data.imageAlt ?? ""}>
+            {featured.data.image && (
+              <span class="card-media-img">
+                <img src={featured.data.image} alt={featured.data.imageAlt ?? ""} width={featured.data.imageWidth} height={featured.data.imageHeight} loading="lazy" decoding="async" />
+              </span>
+            )}
             <span class="badge">Laundry · Guide</span>
             <h3>{featured.data.title}</h3>
             <p>{featured.data.description}</p>
@@ -69,7 +74,12 @@ const guideGroups = HUBS.map((hub) => ({
           <h3>{group.hub.name}</h3>
           <div class="grid">
             {group.items.map((a) => (
-              <a class="card" href={`/${a.data.hub}/${slugOf(a.id)}/`}>
+              <a class="card card-guide" href={`/${a.data.hub}/${slugOf(a.id)}/`} data-preview={a.data.image} data-preview-alt={a.data.imageAlt ?? ""}>
+                {a.data.image && (
+                  <span class="card-media-img">
+                    <img src={a.data.image} alt={a.data.imageAlt ?? ""} width={a.data.imageWidth} height={a.data.imageHeight} loading="lazy" decoding="async" />
+                  </span>
+                )}
                 <span class="badge">{a.data.type}</span>
                 <h3>{a.data.title}</h3>
                 <p>{a.data.description}</p>

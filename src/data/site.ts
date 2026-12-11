@@ -20,7 +20,7 @@ export const SITE = {
   // when this is non-empty. Do NOT invent an ID.
   clarityProjectId: "zpc132ssob",
   description:
-    "Home organization for small spaces: laundry closets, tiny pantries, small closets, bathrooms, entryways and bedrooms — systems and storage picks for US renters, no drilling, no renovation.",
+    "Home organization for small spaces: storage picks for US renters — laundry, pantry, closet, bathroom, entryway and bedroom. No drilling, no renovation.",
 };
 
 export type HubSlug =
@@ -37,6 +37,10 @@ export const HUBS: {
   short: string;
   tagline: string;
   intro: string;
+  // Shorter <title> for hubs whose "Name Organization for Small Spaces"
+  // title would render over 60 chars with the site-name suffix.
+  // Used by [hub].astro; H1 and on-page copy keep the full name.
+  seoTitle?: string;
   image?: string;
   imageAlt?: string;
   // Real pixel dimensions of image (from the file itself). Rendered as
@@ -61,6 +65,7 @@ export const HUBS: {
   {
     slug: "pantry-kitchen",
     name: "Pantry & Kitchen",
+    seoTitle: "Pantry & Kitchen Organization",
     short: "Pantry & Kitchen",
     tagline: "A pantry that works, even without a pantry.",
     intro:
@@ -109,6 +114,7 @@ export const HUBS: {
   {
     slug: "small-bedroom",
     name: "Small Bedroom",
+    seoTitle: "Small Bedroom Organization",
     short: "Small Bedroom",
     tagline: "Under-bed, closet and wall — every inch working.",
     intro:

@@ -186,5 +186,64 @@ const current = Astro.url.pathname;
         });
       })();
     </script>
+    <div class="hover-preview" id="hover-preview" aria-hidden="true"><img alt="" /></div>
+    <script>
+      (function () {
+        // Hover image preview for guide cards (class card-guide, data-preview
+        // holds the article's real hero photo). Fine-pointer devices only:
+        // touch shows the static thumbnail inside the card instead.
+        var preview = document.getElementById("hover-preview");
+        if (!preview) return;
+        if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+        var img = preview.querySelector("img");
+        var current = null;
+        function move(x, y) {
+          var pad = 16;
+          var w = preview.offsetWidth || 312;
+          var h = preview.offsetHeight || 220;
+          var left = x + 20;
+          var top = y + 20;
+          if (left + w > window.innerWidth - pad) left = x - w - 20;
+          if (left < pad) left = pad;
+          if (top + h > window.innerHeight - pad) top = y - h - 20;
+          if (top < pad) top = pad;
+          preview.style.left = left + "px";
+          preview.style.top = top + "px";
+        }
+        function show(card, x, y) {
+          var src = card.getAttribute("data-preview");
+          if (!src) return;
+          if (img.getAttribute("src") !== src) {
+            img.setAttribute("src", src);
+            img.setAttribute("alt", card.getAttribute("data-preview-alt") || "");
+          }
+          preview.classList.add("is-visible");
+          move(x, y);
+        }
+        function hide() {
+          preview.classList.remove("is-visible");
+          current = null;
+        }
+        document.querySelectorAll("[data-preview]").forEach(function (card) {
+          card.addEventListener("mouseenter", function (e) {
+            current = card;
+            show(card, e.clientX, e.clientY);
+          });
+          card.addEventListener("mousemove", function (e) {
+            if (current === card) move(e.clientX, e.clientY);
+          });
+          card.addEventListener("mouseleave", hide);
+          card.addEventListener("focusin", function () {
+            current = card;
+            var r = card.getBoundingClientRect();
+            show(card, Math.min(r.right, window.innerWidth - 340), r.top + 8);
+          });
+          card.addEventListener("focusout", hide);
+        });
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape") hide();
+        });
+      })();
+    </script>
   </body>
 </html>

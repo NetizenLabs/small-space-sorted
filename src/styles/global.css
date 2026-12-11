@@ -323,6 +323,28 @@ table.compare caption { text-align: left; font-weight: 700; padding-bottom: 0.5r
   padding: 0.25rem 0.6rem; border-radius: 999px;
 }
 
+/* Hover image preview (Dec 2026, from the GetLayers reel) — guide cards on
+   the homepage and hub pages show the guide's real hero photo on hover.
+   Plain CSS/JS only, no WebGL: one fixed panel follows the cursor; the
+   image is the article's own photo, so the preview promises exactly what
+   the linked page delivers. Touch / coarse-pointer devices never get the
+   floating preview — the photo is shown as a static thumbnail inside the
+   card instead, so the list still previews the product without a click. */
+.hover-preview {
+  position: fixed; z-index: 60; width: 300px; max-width: calc(100vw - 32px);
+  padding: 6px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow-md);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+.hover-preview.is-visible { opacity: 1; visibility: visible; }
+.hover-preview img { margin: 0; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 10px; }
+@media (hover: hover) and (pointer: fine) {
+  /* Desktop keeps the text-only card look; the photo appears in the
+     floating preview instead of inside the card. */
+  .card-guide .card-media-img { display: none; }
+}
+
 /* Full-bleed section bands (round 2) — rhythm like the reference
    prototype: alternating tint / white / dark. Content re-centred by
    .band-inner so it aligns with the rest of the page. */
