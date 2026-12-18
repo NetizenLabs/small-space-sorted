@@ -1,0 +1,39 @@
+# Small Space Sorted
+
+> Renter-friendly home organization for US small spaces — measure first, no drilling, no renovation.
+
+Canonical URL: https://www.smallspacesorted.site/
+
+## Editorial Standards (E-E-A-T)
+- Every guide starts with real outside dimensions in inches and clearance rules.
+- Renter-friendly by rule: no drilling, no screws into tile, fully removable.
+- Honest about testing: we distinguish between published specifications/dimensions and hands-on testing, and we do not print stale prices.
+
+## Tools
+- [Bin-Fit Calculator](https://www.smallspacesorted.site/tools/bin-fit-calculator/): Calculate how many bins fit a shelf (tries both orientations, includes 0.5" finger clearance and 0.25" inter-bin gap, and reports wasted footprint %).
+- [Start Here](https://www.smallspacesorted.site/start-here/): The 10 foundational items to buy first for a small apartment.
+
+## Room Hubs
+- [Laundry](https://www.smallspacesorted.site/laundry/)
+- [Pantry & Kitchen](https://www.smallspacesorted.site/pantry-kitchen/)
+- [Closet](https://www.smallspacesorted.site/closet/)
+- [Bathroom](https://www.smallspacesorted.site/bathroom/)
+- [Entryway](https://www.smallspacesorted.site/entryway/)
+- [Small Bedroom](https://www.smallspacesorted.site/small-bedroom/)
+
+## Published Guides
+- [Small Laundry Room Organization](https://www.smallspacesorted.site/laundry/small-laundry-room-organization/)
+- [Best Laundry Hampers for Small Spaces](https://www.smallspacesorted.site/laundry/best-laundry-hampers-small-spaces/)
+- [Best Over-Door Laundry Organizer](https://www.smallspacesorted.site/laundry/best-over-door-laundry-organizer/)
+- [Small Pantry Organization Without a Pantry](https://www.smallspacesorted.site/pantry-kitchen/small-pantry-organization-no-pantry/)
+- [Best Pantry Storage Containers for Small Kitchens](https://www.smallspacesorted.site/pantry-kitchen/best-pantry-storage-containers-small-kitchen/)
+- [Glass vs Plastic Pantry Jars](https://www.smallspacesorted.site/pantry-kitchen/glass-vs-plastic-pantry-jars/)
+- [Small Closet Organization System](https://www.smallspacesorted.site/closet/small-closet-organization-system/)
+- [Best Slim Hangers for Small Closets](https://www.smallspacesorted.site/closet/best-slim-hangers-small-closet/)
+- [Best Storage Bins for Small Closets](https://www.smallspacesorted.site/closet/best-storage-bins-small-closet/)
+- [Small Bathroom Storage Ideas](https://www.smallspacesorted.site/bathroom/small-bathroom-storage-ideas/)
+- [Small Entryway Organization Without a Closet](https://www.smallspacesorted.site/entryway/small-entryway-organization-no-closet/)
+- [Best Slim Shoe Cabinets for Small Entryways](https://www.smallspacesorted.site/entryway/best-slim-shoe-cabinets-small-entryway/)
+- [Small Bedroom Storage Ideas for Renters](https://www.smallspacesorted.site/small-bedroom/small-bedroom-storage-ideas-renters/)
+- [Best Under-Bed Storage Containers Compared](https://www.smallspacesorted.site/small-bedroom/best-under-bed-storage-containers/)
+- [Sunday Reset for a Small Apartment](https://www.smallspacesorted.site/start-here/sunday-reset-small-apartment/)

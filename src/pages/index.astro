@@ -51,16 +51,18 @@ const guideGroups = HUBS.map((hub) => ({
       <section class="band band-tint">
         <div class="band-inner">
           <h2>Featured guide</h2>
-          <a class="card card-guide" href={`/${featured.data.hub}/${featured.id.split("/").pop()?.replace(/\.(md|mdx)$/, "")}/`} data-preview={featured.data.image} data-preview-alt={featured.data.imageAlt ?? ""}>
+          <a class="card card-guide card-featured" href={`/${featured.data.hub}/${featured.id.split("/").pop()?.replace(/\.(md|mdx)$/, "")}/`}>
             {featured.data.image && (
               <span class="card-media-img">
                 <img src={featured.data.image} alt={featured.data.imageAlt ?? ""} width={featured.data.imageWidth} height={featured.data.imageHeight} loading="lazy" decoding="async" />
               </span>
             )}
-            <span class="badge">Laundry · Guide</span>
-            <h3>{featured.data.title}</h3>
-            <p>{featured.data.description}</p>
-            <span class="cta">Read the guide →</span>
+            <div class="card-featured-body">
+              <span class="badge">Laundry · Guide</span>
+              <h3>{featured.data.title}</h3>
+              <p>{featured.data.description}</p>
+              <span class="cta">Read the guide →</span>
+            </div>
           </a>
         </div>
       </section>
@@ -104,21 +106,13 @@ const guideGroups = HUBS.map((hub) => ({
       <div class="band-inner">
         <h2>Tools that do the measuring for you</h2>
         <div class="grid">
-          {TOOLS.map((t) => (
-            t.status === "live" ? (
-              <a class="card" href={t.url}>
-                <span class="badge">Live tool</span>
-                <h3>{t.name}</h3>
-                <p>{t.description}</p>
-                <span class="cta">Use the calculator →</span>
-              </a>
-            ) : (
-              <div class="card">
-                <span class="badge planned">Coming soon</span>
-                <h3>{t.name}</h3>
-                <p>{t.description}</p>
-              </div>
-            )
+          {TOOLS.filter((t) => t.status === "live").map((t) => (
+            <a class="card" href={t.url}>
+              <span class="badge">Live tool</span>
+              <h3>{t.name}</h3>
+              <p>{t.description}</p>
+              <span class="cta">Use the calculator →</span>
+            </a>
           ))}
         </div>
       </div>

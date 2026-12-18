@@ -19,14 +19,14 @@ const planned = await getCollection(
 );
 const slugOf = (id: string) => id.split("/").pop()?.replace(/\.(md|mdx)$/, "") ?? id;
 ---
-<BaseLayout title={hub.seoTitle ?? `${hub.name} Organization for Small Spaces`} description={hub.intro}>
+<BaseLayout title={hub.seoTitle ?? `${hub.name} Organization for Small Spaces`} description={hub.intro} image={hub.image}>
   <div class="wrap-wide">
     <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: hub.name, href: `/${hub.slug}/` }]} />
     <p class="kicker">{hub.name}</p>
     <h1>{hub.name} organization for small spaces</h1>
     <p class="lede">{hub.tagline}</p>
     <p>{hub.intro}</p>
-    {hub.image && <img src={hub.image} alt={hub.imageAlt ?? ""} width={hub.imageWidth} height={hub.imageHeight} decoding="async" />}
+    {hub.image && <img class="hub-hero-img" src={hub.image} alt={hub.imageAlt ?? ""} width={hub.imageWidth} height={hub.imageHeight} decoding="async" />}
 
     <div class="hub-layout">
       <aside class="hub-sidebar" aria-label="Browse rooms">
