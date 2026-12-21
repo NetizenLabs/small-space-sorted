@@ -2,27 +2,72 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import BinFitCalculator from "../../components/BinFitCalculator.astro";
 import Disclosure from "../../components/Disclosure.astro";
+import FAQ from "../../components/FAQ.astro";
 
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  name: "Bin-Fit Calculator — Small Space Sorted",
+  name: "Fit Bin Organizer Calculator — Small Space Sorted",
   applicationCategory: "UtilitiesApplication",
   operatingSystem: "Any",
   offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
 };
+
+const faqs = [
+  {
+    q: "Will this fit bin organizer fit my shelf?",
+    a: "Measure the shelf's inside width, depth, and clear height, then enter those numbers with the bin's outside dimensions (including handles and lid) in the calculator above. If the bin is narrower, shallower, and shorter than the clear space — with a finger's width to spare for pulling it out — it fits. Listed bin sizes are often inside measurements, so always check the outside size before you buy.",
+  },
+  {
+    q: "How many storage bins fit on a shelf?",
+    a: "Divide the shelf's inside width by the bin's outside width and round down. A 36-inch shelf fits three 11-inch cube bins across (33 inches) with 3 inches to spare, but only two 16.75-inch boxes. The calculator above does this for width, depth, and stacking height together, and shows how much space is wasted.",
+  },
+  {
+    q: "What size bin fits a standard cube shelf?",
+    a: "Most cube shelves take an 11-inch fabric cube or a clear bin around 12 × 10 × 8 inches. If an 11-inch cube is a tight squeeze in your unit, a 10.5-inch cube leaves a finger's width on each side so you can pull it out without scraping. Measure your cube opening first — brands differ by up to an inch.",
+  },
+  {
+    q: "Why doesn't my bin fit even though the listed size matches?",
+    a: "Listed sizes are usually the inside dimensions, or rounded down. Handles, lids, and tapered walls can add up to an inch to the outside. Measure the outside of the bin, including anything that sticks out, and leave at least half an inch of clearance on the shelf.",
+  },
+  {
+    q: "How much wasted shelf space is too much?",
+    a: "Under 15% wasted space is a good fit. At 15–30% waste, check whether a bin 1–2 inches narrower would fit one more across. Over 30% waste usually means the wrong bin: too wide, too deep, or too tall to stack.",
+  },
+];
 ---
 <BaseLayout
-  title="Bin-Fit Calculator"
-  description="Enter your shelf and bin sizes in inches and see how many bins fit, how they should be laid out, and how much shelf space is wasted — before you buy."
+  title="Fit Bin Organizer Calculator — Will Your Bins Fit the Shelf?"
+  description="Free fit bin organizer calculator: enter your shelf and bin sizes in inches to see how many storage bins fit, how they should be laid out, and how much shelf space is wasted — before you buy."
   jsonLd={jsonLd}
 >
   <div class="wrap">
     <p class="kicker"><a href="/tools/">Tools</a></p>
-    <h1>Bin-Fit Calculator</h1>
-    <p class="lede">Which bins fit your shelf — and how many? Measure the shelf, measure the bin, and find out before you buy.</p>
+    <h1>Fit Bin Organizer Calculator</h1>
+    <p class="lede">Will that bin organizer actually fit your shelf — and how many fit across? Measure the shelf, measure the bin, and find out before you buy. No account, nothing leaves your browser.</p>
     <Disclosure compact />
     <BinFitCalculator />
+
+    <h2>Fit or no-fit checklist</h2>
+    <p>Before you order any bin organizer, run through this list. Every “no” is a bin that ends up on the floor:</p>
+    <ul>
+      <li><strong>Width fits?</strong> Bin outside width × how many across must be less than the shelf's inside width — with a finger's width left over, or you can't pull the bin out.</li>
+      <li><strong>Depth fits?</strong> A bin deeper than the shelf sticks out, gets knocked, and blocks doors. No overhang, ever.</li>
+      <li><strong>Height fits?</strong> Bin height (plus lid) must clear the underside of the shelf or rail above it. One inch too tall doesn't stack.</li>
+      <li><strong>Outside size checked?</strong> Listed sizes are often the inside, or rounded down. Handles and lids add up to an inch.</li>
+      <li><strong>One size, one colour?</strong> Mixed bin sizes don't line up and waste space between them. Uniform bins are the system.</li>
+    </ul>
+
+    <h2>Standard bin sizes and where they fit</h2>
+    <p>These are the outside dimensions of the bins in our <a href="/closet/best-storage-bins-small-closet/">storage bins for small closets guide</a> — a useful starting point before you measure:</p>
+    <ul>
+      <li><strong>11 × 11 × 11 in fabric cube</strong> — fits most closet shelves and standard cube shelves.</li>
+      <li><strong>10.5 × 10.5 × 11 in fabric cube</strong> — for cube units where an 11-inch bin is a tight squeeze.</li>
+      <li><strong>12 × 10 × 8 in clear open bin</strong> — cube shelves where you want to see the contents.</li>
+      <li><strong>16.75 × 11.88 × 7 in clear lidded box</strong> — the closet floor, under hanging clothes.</li>
+      <li><strong>9.75 × 6.25 × 4.25 in small lidded container</strong> — accessories and small items that vanish in a big bin.</li>
+    </ul>
+    <p>On a typical 36-inch closet shelf, three 11-inch cubes fit across with room to spare; a 24-inch shelf fits two. Enter your real numbers above — shelf widths vary more than bin sizes do.</p>
 
     <h2>How to measure (2 minutes)</h2>
     <ol>
@@ -42,6 +87,16 @@ const jsonLd = {
 
     <h2>What this calculator does not do</h2>
     <p>It checks fit, not weight, not material, and not whether a bin will survive a damp laundry room. A bin that fits perfectly can still be the wrong bin if it's open-top and you need a lid, or cardboard in a room with steam. Use the fit result, then check the material against the room — see <a href="/laundry/small-laundry-room-organization/">the laundry system guide</a> for what survives where.</p>
+
+    <h2>Put the fit to work</h2>
+    <ul>
+      <li><a href="/closet/best-storage-bins-small-closet/">Best storage bins for small closets</a> — five bins with verified outside dimensions.</li>
+      <li><a href="/closet/small-closet-organization-system/">Small closet organization system</a> — where bins sit in the whole closet.</li>
+      <li><a href="/small-bedroom/best-under-bed-storage-containers/">Under-bed storage containers</a> — measure the bed clearance the same way.</li>
+      <li><a href="/pantry-kitchen/best-pantry-storage-containers-small-kitchen/">Pantry storage containers</a> — fit rules for kitchen shelves.</li>
+    </ul>
+
+    <FAQ faqs={faqs} />
 
     <p><a href="/tools/">← All tools</a></p>
   </div>
