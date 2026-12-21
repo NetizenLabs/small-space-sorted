@@ -1,1 +1,1 @@
-{"buildCommand":"npm run build","framework":"astro","outputDirectory":"dist"}
+{"buildCommand":"npm run build","framework":"astro","outputDirectory":"dist","redirects":[{"destination":"https://www.smallspacesorted.site/:path*","has":[{"type":"host","value":"smallspacesorted.vercel.app"}],"permanent":true,"source":"/:path*"}]}
