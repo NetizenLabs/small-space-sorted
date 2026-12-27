@@ -2,7 +2,7 @@ export const SITE = {
   name: "Small Space Sorted",
   tagline: "Small spaces, sorted — renter-friendly organization that actually fits.",
   domain: "smallspacesorted.site",
-  url: "https://www.smallspacesorted.site",
+  url: "https://smallspacesorted.site",
   // Pinterest website claim: paste the verification token Pinterest gives
   // in Settings > Claim website (HTML tag method) here, e.g.
   // "a1b2c3d4e5f6...". BaseLayout renders the meta tag only when this is
