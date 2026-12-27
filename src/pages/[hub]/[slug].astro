@@ -32,10 +32,10 @@ const jsonLd = {
   isAccessibleForFree: true,
   datePublished: entry.data.pubDate.toISOString().slice(0, 10),
   dateModified: updated.toISOString().slice(0, 10),
-  ...(entry.data.image ? { image: new URL(entry.data.image, "https://www.smallspacesorted.site").href } : {}),
-  author: { "@type": "Organization", name: "Small Space Sorted", url: "https://www.smallspacesorted.site" },
-  publisher: { "@type": "Organization", name: "Small Space Sorted", url: "https://www.smallspacesorted.site" },
-  mainEntityOfPage: `https://www.smallspacesorted.site/${entry.data.hub}/${slug}/`,
+  ...(entry.data.image ? { image: new URL(entry.data.image, "https://smallspacesorted.site").href } : {}),
+  author: { "@type": "Organization", name: "Small Space Sorted", url: "https://smallspacesorted.site" },
+  publisher: { "@type": "Organization", name: "Small Space Sorted", url: "https://smallspacesorted.site" },
+  mainEntityOfPage: `https://smallspacesorted.site/${entry.data.hub}/${slug}/`,
 };
 ---
 <BaseLayout
